@@ -38,6 +38,10 @@ swi_RegisterRamReset:
     tst r3, #0x80
     bne .register_ram_other_IO
     .register_ram_other_IO_return:
+    @ Force blank for all reset flags, before clearing video memory.
+    mov r1, #0x04000000
+    mov r2, #0x80
+    strh r2, [r1]
     tst r3, #0x40
     bne .register_ram_sound_IO
     .register_ram_sound_IO_return:
